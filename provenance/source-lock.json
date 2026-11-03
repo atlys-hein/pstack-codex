@@ -1,5 +1,5 @@
 {
-  "package_version": "0.15.36-codex.2",
+  "package_version": "0.15.36-codex.3",
   "upstream": {
     "repository": "https://github.com/cursor/plugins",
     "path": "pstack",
@@ -10,7 +10,7 @@
     "checked_repository_head": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c"
   },
   "prior_install": {
-    "version": "0.15.36-codex.1",
+    "version": "0.15.36-codex.2",
     "upstream_commit": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c"
   },
   "codex_source": {

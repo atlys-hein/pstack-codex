@@ -3,8 +3,8 @@
     "agents/comment-sicko.md": "skills/pstack/references/agents/comment-sicko.md",
     "agents/poteto-agent.md": "skills/pstack/references/agents/poteto-agent.md"
   },
-  "actual_post_import_discovery": "Installed 0.15.36-codex.1 was observed in the current desktop catalog. Post-import acceptance for 0.15.36-codex.2 has not been run.",
-  "adaptation_version": "0.15.36-codex.2",
+  "actual_post_import_discovery": "Installed 0.15.36-codex.2 was observed in the current desktop cache. Post-import discovery acceptance for 0.15.36-codex.3 has not been run.",
+  "adaptation_version": "0.15.36-codex.3",
   "checked_on": "2026-10-28",
   "codex_source_commit": "c7234c1174b27d9c55199fba0d546dc27d1b0415",
   "core_guides": 58,
@@ -21,16 +21,16 @@
     "setup-pstack"
   ],
   "files": {
-    ".codex-plugin/plugin.json": "b7cf7a3e7f518cedc04e0df7c15fd3dd8a919f10186983bc40b49923ad7cb634",
+    ".codex-plugin/plugin.json": "fe7170e557fa0854e00482852e19a4b61b239ea2426dda068b3b9b933cfc6fdf",
     "LICENSE": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
     "NOTICE.md": "10d8eb58e4e399439b7e76d1b7b7184a6be587054b26046b8ca1b2f1d6700785",
-    "README.md": "4f0322219d74aa24aadbc61e6420a483beac688e6cca1ec00a34d05a5611efd7",
+    "README.md": "cf37f160d37bcee1bdcbff15b0f8ba66bd2963323c785ab9135919d1a8c2fd7d",
     "RESOURCE-MAP.json": "672a459d300937722773f3bbb05c3f92cba9249a05a5ec1ad128dbb7df5bc646",
     "assets/logo.png": "672f6791589ef758b0ced2c4c477913fa2758623c438e265639a0d539ce90695",
     "assets/pstack-brand-v5.png": "672f6791589ef758b0ced2c4c477913fa2758623c438e265639a0d539ce90695",
-    "plugin.json": "d4d17eac9c1392fd38694cd3f4cd51cc35ba9383cfe3347bfe7f4ee5202f3b47",
-    "provenance/PORTING.md": "d8baa39e59ee179a35c3a6a8e26616fb11126a69fbff1dcb5f901b5f71abb49c",
-    "provenance/source-lock.json": "35a087dfc8d8d1cd8ae72ee595d2cfe8144e786a60009875293bc788e304f4a9",
+    "plugin.json": "76632d7df96e0d4f7064491dd8be907851e30b00a5b0133fe5787abe544dd045",
+    "provenance/PORTING.md": "7e26222803231d0b29485d501d98b47f8769ec9b8e02c97d2aa382df73f2c654",
+    "provenance/source-lock.json": "48be04171245c5e4a9131353dac0ac19d0acd1e351fc053ce136368ecee8bf27",
     "provenance/upstream-comparison.json": "bb413fcac7edec8e0d8055f77a34dadd6465a611370a5332fec8722c88938fee",
     "skills/architect/CODEX.md": "a8b3dfa6ccc20e31077e54820b76be1c21f2b7551ecdfd33f57304bf3e356c74",
     "skills/architect/RESOURCES.md": "1c2e15d386ed2a343fb5a9d294f8cc671ecd7e4bfde39933cedd6ecaf4fd7b2b",
@@ -793,7 +793,7 @@
   "native_behavior_smoke": "An Astra/high coordinator ran five read-only slices in two batches with a peak of four active subagents, and assigned a disposable bug fix to Sol/xhigh followed by Astra/xhigh review. The parent reran the corrected behavior. Concurrent writers and post-install behavior were not exercised.",
   "packaged_skill_roots": 59,
   "playbooks": 23,
-  "previous_adaptation_version": "0.15.36-codex.1",
+  "previous_adaptation_version": "0.15.36-codex.2",
   "runtime_validation": {
     "previous_release_0.15.36-codex.1": {
       "independent_review": "No actionable port issues found",
@@ -820,7 +820,8 @@
         "multi-writer isolation",
         "permission enforcement",
         "post-install discovery"
-      ]
+      ],
+      "note": "Routing tests apply to 0.15.36-codex.2; this revision changes package metadata only."
     }
   },
   "upstream_checked_repository_head": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c",

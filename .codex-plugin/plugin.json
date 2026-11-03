@@ -8,7 +8,8 @@
     "capabilities": [],
     "logo": "./assets/pstack-brand-v5.png",
     "composerIcon": "./assets/pstack-brand-v5.png",
-    "websiteURL": "https://github.com/atlys-hein/pstack-codex"
+    "websiteURL": "https://github.com/atlys-hein/pstack-codex",
+    "defaultPrompt": []
   },
   "extensions": {
     "com.openai": {
@@ -16,7 +17,7 @@
     }
   },
   "name": "pstack-codex",
-  "version": "0.15.36-codex.2",
+  "version": "0.15.36-codex.3",
   "description": "Codex adaptation of Lauren Tan (Poteto)'s Pstack engineering workflows, with native delegation and independent verification.",
   "author": {
     "name": "Heinrich Winterbach",

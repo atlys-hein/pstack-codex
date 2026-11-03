@@ -6,7 +6,7 @@ This repository is maintained by [Heinrich Winterbach](https://github.com/atlys-
 
 ## Version and upstream status
 
-`0.15.36-codex.2` adapts Pstack `0.15.36` at commit [`c742dd61`](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack), checked on **2026-10-28**. It contains **59 skills**, including the Codex router, **23 playbooks**, and **24 engineering principles**.
+`0.15.36-codex.3` adapts Pstack `0.15.36` at commit [`c742dd61`](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack), checked on **2026-10-28**. It contains **59 skills**, including the Codex router, **23 playbooks**, and **24 engineering principles**.
 
 Changes from `0.15.29-codex.6`:
 

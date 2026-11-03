@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pstack-codex",
-  "version": "0.15.36-codex.2",
+  "version": "0.15.36-codex.3",
   "description": "Codex adaptation of Lauren Tan (Poteto)'s Pstack engineering workflows, with native delegation and independent verification.",
   "license": "MIT",
   "keywords": [
@@ -22,7 +22,8 @@
         "capabilities": [],
         "logo": "./assets/pstack-brand-v5.png",
         "composerIcon": "./assets/pstack-brand-v5.png",
-        "websiteURL": "https://github.com/atlys-hein/pstack-codex"
+        "websiteURL": "https://github.com/atlys-hein/pstack-codex",
+        "defaultPrompt": []
       },
       "onboardingSkill": "./skills/setup-pstack/SKILL.md"
     }
