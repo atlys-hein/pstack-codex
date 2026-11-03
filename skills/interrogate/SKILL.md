@@ -17,7 +17,7 @@ Use the scope the user names. Otherwise inspect the branch diff from its merge b
 
 ## Fan out
 
-Use [Arena](../arena/SKILL.md) Phase A’s runner selection and isolation rules, then Phase B’s native lifecycle. Two adversaries usually cover a substantial review; scale to the actual scope and capacity. Apply the shared model policy and disclose reduced independence if delegation is unavailable. Each reviewer sees the same scope and intent. Preserve the exact candidate revision and relevant uncommitted inputs in each owned scratch copy or worktree. Do not switch branches or alter the user’s checkout to reproduce a failure.
+Use [Arena](../arena/SKILL.md) Phase A’s runner selection and isolation rules, then Phase B’s native lifecycle. Two adversaries usually cover a substantial review; scale to the actual scope and capacity. Apply the shared model policy and disclose reduced independence if delegation is unavailable. Each reviewer sees the same scope and intent. Preserve the exact candidate revision and relevant uncommitted inputs in each owned scratch copy. Do not switch branches or alter the user’s checkout to reproduce a failure. If the required Git isolation cannot be reproduced safely, report the blocked check.
 
 Give each adversary this brief:
 

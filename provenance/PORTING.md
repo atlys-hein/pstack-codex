@@ -1,12 +1,18 @@
 # Porting decisions
 
-## Prepared 0.15.36 Codex update
+## 0.15.36-codex.2 routing update
 
-Candidate `0.15.36-codex.1` adapts Poteto’s [Pstack 0.15.36 at c742dd61](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack), checked on 2026-10-28, from the installed `0.15.29-codex.6` baseline. This candidate is prepared locally for user review. No commit, push or plugin publication is part of its validation. The installed private plugin remains at its observed release until the user authorizes publication.
+This local update retains Poteto's Pstack 0.15.36 source pin and skill workflows. The Codex contract now routes suitable research to Terra Extra High, implementation to Sol Extra High, complex coordination to Astra High, and substantial independent review to Astra Extra High. It limits the whole delegation tree to four concurrent subagents, batches required coverage, and uses the existing checkout with separated ownership instead of creating worktrees. The user's explicit selections, live host schemas and permissions still govern execution. The running parent model and global host limit are not changed by the plugin.
+
+Local validation used the Skill Creator validator on all 59 skills. A fresh Terra `xhigh` worker completed a read-only source task. An Astra `high` coordinator delegated two read-only slices to Terra `xhigh` children and checked their results. In a second scenario, that coordinator completed five read-only slices in two batches, with a peak of four active subagents across the tree. In a disposable module, the coordinator assigned a failing discount calculation to a Sol `xhigh` implementer, then an Astra `xhigh` independent reviewer; the coordinator and parent verified the corrected behavior. The host accepted the requested pairs but did not expose effective backend settings. Multi-writer isolation, permission enforcement, and post-install discovery were not exercised. This update has not been published or tested after installation. Prior tests below are historical evidence for `0.15.36-codex.1`, not fresh acceptance of this update.
+
+## Historical 0.15.36-codex.1 update
+
+Version `0.15.36-codex.1` adapted Poteto’s [Pstack 0.15.36 at c742dd61](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack), checked on 2026-10-28, from the `0.15.29-codex.6` baseline. It was subsequently observed as the installed package. The notes below record that update's preparation and validation.
 
 The current inventory is 59 skills: all 58 upstream skill names plus the Codex router. There are 23 playbooks and 24 engineering principles. Only `setup-pstack` and `automate-me` remain explicit-only; 57 skills permit implicit invocation. These are package counts, not a fresh installed catalog test.
 
-## Upstream coverage in this candidate
+## Upstream coverage in 0.15.36-codex.1
 
 | Change | Codex adaptation |
 | --- | --- |
@@ -23,7 +29,7 @@ The current inventory is 59 skills: all 58 upstream skill names plus the Codex r
 
 The [source lock](source-lock.json) records upstream hashes. The [comparison](upstream-comparison.json) maps every changed upstream path to its treatment. The MIT license and original attribution are unchanged.
 
-## Codex capability research
+## Historical Codex capability research
 
 The audit compared official documentation with this session’s live schemas for native collaboration, command sessions, worktrees, user-owned chats, automation, plugins and browser verification. It confirmed fresh-context explicit model/effort overrides, direct collaboration calls, shared filesystem ownership and distinct agent/chat/session identifiers. Managed worktrees need attachment reuse checks, asynchronous completion and returned-path handling. Recurring monitoring uses a supported current-chat heartbeat by default, reuses matching schedules and preserves notification policy. No global configuration changes are needed to obtain these capabilities.
 
@@ -31,7 +37,7 @@ Official references: [subagents](https://learn.chatgpt.com/docs/agent-configurat
 
 The Codex source commit in `source-lock.json` belongs to the historical source audit. It is not claimed as a new source checkout. This update’s current evidence is official documentation, live schemas and the bounded runtime exercises recorded below.
 
-## Current validation
+## Historical 0.15.36-codex.1 validation
 
 - The declared Statechart `npm test` suite passed: 368 tests, zero failures, skips or cancellations. Tests ran with task-local Node 24.10.0, fast-check 4.5.3, Java 11 and checksum-verified TLC 1.7.4. Renderer tests used pinned Pele/Mermaid/jsdom in task-local caches with install lifecycle scripts disabled.
 - Real packaged launcher runs using installed Bun passed the Login model (9 states/18 transitions), exposed MediaPlayer’s one-step `LoudWhenStopped` bug, and exited with a missing-dependency diagnostic without output or installation when TLC was unavailable. Charts and reports byte-matched the upstream fixtures. A Pele SVG was generated and its classes inspected structurally.

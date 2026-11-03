@@ -17,7 +17,7 @@ Read the referenced skill before relying on its details. This is the Codex port;
 
 Invoke a skill through the host's skill picker or with its displayed `$skill-name` syntax. The host may show a plugin namespace. Use that exact exposed name when needed. Do not promise slash commands, Custom Modes, or keybindings from another product.
 
-Use [setup-pstack](../setup-pstack/SKILL.md) for a read-only capability report. Workers follow the shared model policy: only GPT-6.1 Sol or GPT-6 Astra; default Sol Extra High and Astra High; never below High or Ultra. Inheritance requires verified compliant settings. The orchestrator uses native subagents when available, bounded by the actual concurrency limit, and assigns exclusive write ownership. Configuration changes are optional and require the user's request. Setup does not install software or change models automatically.
+Use [setup-pstack](../setup-pstack/SKILL.md) for a read-only capability report. Workers follow the shared role-based Terra, Sol and Astra model policy. Inheritance requires verified compliant settings. The orchestrator uses at most four concurrent native subagents across the delegation tree, or fewer when the host requires it, and assigns exclusive write ownership in the existing checkout. Setup does not install software or change configuration or models automatically.
 
 Setup can point to [create-verification-skill](../create-verification-skill/SKILL.md) when an app harness is missing, and [create-formal-verification-skill](../create-formal-verification-skill/SKILL.md) for a race, invariant, or property that needs deeper verification. If formal verification exists but covered code changed after its recorded sync commit, use [maintain-formal-verification-skill](../maintain-formal-verification-skill/SKILL.md). These are optional next steps, not setup side effects.
 
@@ -48,8 +48,8 @@ Principles explain choices such as proving behavior, keeping ownership clear, an
 | Symptom | Useful next step |
 |---|---|
 | A skill was not selected | Invoke its displayed name and inspect its description or invocation policy. |
-| A model override is unavailable | Use verified compliant inheritance if available; otherwise continue directly and report the delegation limitation. Do not guess a replacement identifier or use a disallowed model or effort. |
-| Workers overwrite each other | Stop overlapping writers, preserve their changes, and assign disjoint files or explicit worktrees. |
+| A model override is unavailable | Use a suitable supported pair or verified compliant inheritance under the shared contract; otherwise continue directly and report the limitation. Do not guess a replacement identifier or use a disallowed model or effort. |
+| Workers overwrite each other | Stop overlapping writers, preserve their changes, and assign disjoint files or sequence the work. |
 | A long run reports activity without completion | Restate a falsifiable done check and inspect the actual artifacts. |
 | A reply claims success from a build alone | Request evidence from the real user flow, command, stored value, or measurement. |
 | Delegation or UI automation is missing | Use a direct or existing CLI path where it meets the task, and state the remaining capability gap. |

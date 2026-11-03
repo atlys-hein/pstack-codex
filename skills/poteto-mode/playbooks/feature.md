@@ -9,7 +9,7 @@ Read the [Codex execution contract](../../pstack/CODEX.md). The parent owns the 
    - Independent workstreams and their owned paths.
    - Shared mutable state and how ownership prevents concurrent writes.
    - The smallest safe decomposition, including why one worker is sufficient when it is.
-4. Assign each implementation slice a precise goal, file boundary, data shape, acceptance criteria, and permitted verification. A code-coupled feature has one integration owner; split only independent slices. Native workers may share the checkout, so do not assign overlapping files or let workers switch branches there. Competing implementations need actual isolated worktrees.
+4. Assign each implementation slice a precise goal, file boundary, data shape, acceptance criteria, and permitted verification. A code-coupled feature has one integration owner; split only independent slices. Workers share the checkout, so do not assign overlapping files or let workers switch branches there. Use permitted scratch artifacts for competing implementations, or report when required Git isolation is unavailable.
 5. Review and integrate each returned slice. Re-ground upstream-derived files against their source. When changing a shared rule, identify and verify all affected consumers rather than patching one caller. Revisit the checkpoint when a phase changes ownership or contracts.
 6. Prove the user-visible behavior on the relevant surface and run the permitted regression checks. Finish each verifiable unit before moving to a dependent one. An inconclusive result remains open.
 7. Use an independent review for a high-risk change or a contested design. Resolve concrete findings and review the complete diff for scope and temporary artifacts.

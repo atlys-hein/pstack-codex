@@ -1,5 +1,5 @@
 {
-  "package_version": "0.15.36-codex.1",
+  "package_version": "0.15.36-codex.2",
   "upstream": {
     "repository": "https://github.com/cursor/plugins",
     "path": "pstack",
@@ -10,8 +10,8 @@
     "checked_repository_head": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c"
   },
   "prior_install": {
-    "version": "0.15.29-codex.6",
-    "upstream_commit": "88d47514b82e7c44f00f2b2a72ff6dd12158038c"
+    "version": "0.15.36-codex.1",
+    "upstream_commit": "c742dd61706fbacc1b95f1a20b7b988cf096ce6c"
   },
   "codex_source": {
     "repository": "https://github.com/openai/codex",

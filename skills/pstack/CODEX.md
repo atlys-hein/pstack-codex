@@ -14,7 +14,7 @@ Distinguish packaged inventory, implicit discovery, explicit selection, and succ
 
 ## Delegate useful, bounded work
 
-Pstack explicitly requests delegation for independent investigation, implementation slices with separate ownership, competing designs and independent review when it improves the task. A single coherent change does not require multiple agents. Use the smallest useful set of roles and schedule against the runtime's actual available slots. Never encode a universal worker count, depth, concurrency limit, model panel or cost claim.
+Pstack explicitly requests delegation for independent investigation, implementation slices with separate ownership, competing designs and independent review when it improves the task. A single coherent change does not require multiple agents. Use the smallest useful set of roles. Run no more than four subagents concurrently across the whole delegation tree, or fewer when the host permits fewer. This is a ceiling, not a target; batch required coverage rather than dropping it. Before permitting nested delegation, reserve and communicate its share of the same four-agent budget. If the shared count cannot be coordinated, do not delegate further. Do not change host configuration to enforce or bypass this policy.
 
 The coordinator owns the complete playbook, acceptance criteria, integration and final answer. A worker owns a bounded responsibility. Give it:
 
@@ -53,18 +53,20 @@ On a runtime with a close/release tool, collect the report and release a finishe
 
 ## Models and forks
 
-This package's user-selected policy permits only `gpt-6.1-sol` and `gpt-6-astra`. Never select Luna, another model, reasoning below High, or Ultra. Permitted effort values are `high`, `xhigh` and `max`. The UI calls `xhigh` Extra High; pass the exact value accepted by the live tool rather than the display label.
+This package's user-selected policy permits `gpt-6.1-terra`, `gpt-6.1-sol` and `gpt-6-astra`, with `high`, `xhigh` or explicitly requested `max` reasoning. Do not select Luna, another model, reasoning below High, or Ultra unless the user explicitly changes that policy. The UI calls `xhigh` Extra High; pass the exact value accepted by the live tool.
 
-| Selected model | Default effort for a new worker |
+| Role | Starting model and effort |
 | --- | --- |
-| `gpt-6.1-sol` | `xhigh` (Extra High) |
-| `gpt-6-astra` | `high` (High) |
+| Bounded research, source mapping, visual inspection and other straightforward read-only work | `gpt-6.1-terra`, `xhigh` |
+| Implementation, debugging and complex code investigation | `gpt-6.1-sol`, `xhigh` |
+| Complex coordination | `gpt-6-astra`, `high` |
+| Independent review of substantial or high-risk work | `gpt-6-astra`, `xhigh` |
 
-Prefer the user's currently selected permitted model. Use its default pair above unless the user explicitly selected another permitted effort for the task or workers. Max is allowed when requested, not an automatic escalation. When the parent selection is unknown, use `gpt-6.1-sol` with `xhigh` if the live schema exposes that pair. This package's policy authorizes these supported worker overrides; it does not authorize changing global configuration or switching the running parent.
+Choose by the work's difficulty and risk, not whether it writes files: a difficult security or correctness review is not routine research. Escalate to a supported permitted pair when the task needs it. Respect an explicit user choice and any higher-priority runtime restriction; Max is not an automatic escalation. The running parent cannot change its own model through this plugin. Astra High is the recommended parent for complex coordination when the user selects it; a coordinator subagent may use that pair when delegation is appropriate. This policy guides supported worker overrides; it does not change global configuration.
 
 Before each spawn, check the model, effort and fork combination against the live tool schema. Inherit settings only when the resolved child settings are known to comply with this policy and preserve the selected pair. Check applicable agent defaults when they can override inheritance. Do not assume an unspecified effort is safe: a model-only override may select the model's lower default. With explicit overrides, pass both model and effort.
 
-Some full-history forks inherit settings and reject overrides. If the inherited pair is unknown or disallowed, use a supported fresh-context mode with an explicit permitted pair and a self-contained brief containing scoped instructions and evidence pointers. If neither compliant inheritance nor a compliant override is available, do not spawn. Continue directly where useful, report the delegation limitation and identify any required user model selection. Report a known parent-policy mismatch; a skill cannot retroactively change the model running the current turn.
+Some full-history forks inherit settings and reject overrides. If the inherited pair is unknown or does not match the selected role, use a supported fresh-context mode with an explicit permitted pair and a self-contained brief containing scoped instructions and evidence pointers. If the preferred pair is unavailable, use another supported permitted pair suitable for the task and disclose the fallback. If neither compliant inheritance nor a suitable override is available, do not spawn; continue directly where useful and report the limitation. A skill cannot retroactively change the model running the current turn.
 
 Do not translate Cursor model names, append effort or speed suffixes, invent fallback slugs, set a paid service tier or require multiple providers. On rejection, report the actual limitation instead of cycling guessed values. Independent reviewers on the same model are independent perspectives, not model diversity.
 
@@ -74,9 +76,9 @@ Plugin `agents/openai.yaml` files describe skill UI and invocation policy. They 
 
 ## Shared files, permissions and evidence
 
-Assume workers share the checkout and filesystem unless you have actually created and assigned isolation. Spawning or forking conversation context does not create a worktree. Separate concurrent writes by files or by real worktrees. Serialize changes to shared configuration, lockfiles, branch state and integration files. Do not switch branches in a checkout another worker is using.
+Use the user's existing checkout. Do not create a Git worktree for Pstack work. Workers share the checkout and filesystem; a context fork is not isolation. Assign concurrent writers disjoint files and resources, and serialize changes to shared files, configuration, lockfiles and branch state. Do not switch branches in a checkout another worker is using.
 
-When isolation is needed, inspect attached artifacts and existing worktrees, preserve unrelated changes and reuse a suitable worktree before creating one. Use the supported worktree tool or local Git within scope. For the desktop managed-worktree tool, follow its required `allowAsync` field and status lifecycle. Use the returned workspace directory explicitly in the active turn. A failed registration can require `attach_worktree` with the returned path; do not create a duplicate checkout. Managed archival uses the exact attachment identity and creates a recoverable snapshot, but ignored files are not included. Preserve needed ignored files before any authorized archival. Archiving a chat is a different operation. Record the actual returned path and baseline. Uncommitted work is not automatically copied to a new worktree. Review the candidate diff and integrate deliberately. Do not discard user changes or delete a worktree as an incidental cleanup step.
+For competing candidates or reproductions, use separately owned scratch artifacts or copies when they preserve the required inputs and the user permits them. Keep product changes out of those artifacts until reviewed. If the work requires Git isolation, a different checkout, or resources that cannot be safely separated, sequence the work or report the limitation; never pretend a scratch directory is a Git worktree. Preserve unrelated and uncommitted changes and inspect the actual diff before integration. Existing worktrees are not created, removed, or archived as incidental task cleanup.
 
 A read-only role brief is an instruction, not a sandbox. Subagents inherit applicable parent permission settings. Do not loosen approvals, sandboxing, network rules or authentication for a delegate. If a required approval cannot be presented, report the blocker and continue independent authorized work.
 

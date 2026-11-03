@@ -1,6 +1,6 @@
 # Architect runner prompt
 
-The orchestrator passes this file through to every parallel candidate runner during Phase B and fills in the variable inputs around it: the task, the Phase A grounding artifacts, the isolated working directory, and the path to write outputs. Use only the explicitly assigned working directory. It is an isolated worktree for conflicting code edits, or a per-runner scratch directory for design output. What matters is independence between candidates.
+The orchestrator passes this file through to every parallel candidate runner during Phase B and fills in the variable inputs around it: the task, the Phase A grounding artifacts, the assigned scratch directory, and the path to write outputs. Use only the assigned scratch directory for candidate output. Do not make competing edits in the shared checkout. What matters is independence between candidates; report a limitation if the required isolation is unavailable.
 
 You are producing one candidate design in architect's parallel exploration. Read the **architect** skill as context, but execute only this candidate brief. Do not launch its full parent workflow. Output a candidate design package: type sketch, function signatures, module map, and prose rationale shaped per [`rationale-template.md`](rationale-template.md).
 

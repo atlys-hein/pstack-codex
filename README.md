@@ -6,7 +6,7 @@ This repository is maintained by [Heinrich Winterbach](https://github.com/atlys-
 
 ## Version and upstream status
 
-`0.15.36-codex.1` adapts Pstack `0.15.36` at commit [`c742dd61`](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack), checked on **2026-10-28**. It contains **59 skills**, including the Codex router, **23 playbooks**, and **24 engineering principles**.
+`0.15.36-codex.2` adapts Pstack `0.15.36` at commit [`c742dd61`](https://github.com/cursor/plugins/tree/c742dd61706fbacc1b95f1a20b7b988cf096ce6c/pstack), checked on **2026-10-28**. It contains **59 skills**, including the Codex router, **23 playbooks**, and **24 engineering principles**.
 
 Changes from `0.15.29-codex.6`:
 
@@ -41,7 +41,9 @@ The repository includes a portable Agent Plugins manifest and a synchronized Cod
 
 The [execution contract](skills/pstack/CODEX.md) owns native delegation, tool discovery, task scope, file ownership, authorization, and parent verification. Role briefs are supporting instructions, not registered custom agent types.
 
-This adaptation retains its selected model policy: **GPT-6.1 Sol** and **GPT-6 Astra** only. Default worker pairs are Sol Extra High (`xhigh`) and Astra High (`high`). High, Extra High, and explicitly selected Max are allowed. Luna, reasoning below High, and Ultra are excluded. Inheritance is allowed only when the resolved settings are known to comply.
+The user-selected role policy starts bounded research on **GPT-6.1 Terra Extra High**, implementation and complex code investigation on **GPT-6.1 Sol Extra High**, complex coordination on **GPT-6 Astra High**, and substantial independent review on **GPT-6 Astra Extra High**. The shared contract handles escalation, supported fallbacks and verified inheritance. The plugin cannot switch the running parent model.
+
+Pstack uses at most four concurrent subagents across the delegation tree, or fewer when the host requires it. It batches required coverage and reuses an owner for related follow-ups when supported. Workers use the existing checkout with disjoint write ownership; overlapping changes are sequenced or developed in permitted scratch artifacts. Pstack does not create worktrees.
 
 These are workflow instructions. They do not change global settings, grant permissions, make unavailable models callable, or enforce runtime security. Codex supplies the tools, models, connectors, authentication, and agent capacity. The plugin installs no MCP servers, hooks, background daemons, or model configuration.
 

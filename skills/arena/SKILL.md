@@ -18,7 +18,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
 3. Use two independent candidates by default when distinct alternatives can change the decision. Honor an explicit user count and cap active workers at the host limit. Apply the shared model policy, including its default effort pairs and verified inheritance rules. A different model is optional, never a condition of validity. On a rejected model selection, use only a supported pair permitted by the contract, or drop that candidate and explain why. Replace a dropped candidate when another permitted selection is available; never guess model identifiers or silently inherit unknown settings. If delegation is unavailable, generate alternatives sequentially and label the independence gap.
-4. Give each candidate its own output location (an explicitly assigned worktree for conflicting repository edits, otherwise `work/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
+4. Give each candidate its own permitted scratch output location, such as `work/arena-<slug>/candidate-<n>/`. Candidates do not write conflicting changes to the shared checkout. If their work needs Git isolation or cannot be safely separated, sequence it or report the limitation, per the shared contract.
 
 ## Phase B: Fan out
 
@@ -28,7 +28,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all candidates stop writing, delegate one read-only judge in a fresh context when capacity and task value justify it. The user permits GPT-family judges in this Codex port. Prefer the other supported model within the shared Sol/Astra policy when it is available, using its permitted model/effort pair. If only one permitted model is available, use a fresh independent judge on that model and say so. Never guess a model, use unknown inheritance, or expand the allowed model set. Sol and Astra are both GPT models: call this independent review, not cross-family model diversity.
+After all candidates stop writing, delegate one read-only judge in a fresh context when capacity and task value justify it. Apply the shared model policy for independent review. The user permits GPT-family judges in this Codex port; call this independent review, not cross-family model diversity. Never guess a model, use unknown inheritance, or expand the allowed model set.
 
 The judge sees the rubric and path-labeled candidates, scores each criterion, and recommends a base. Read the candidates yourself while it works. If no permitted judge can run, apply the rubric yourself in Phase D and report the skipped independent check.
 

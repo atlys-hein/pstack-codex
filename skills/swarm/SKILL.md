@@ -13,8 +13,8 @@ Read [the Codex execution contract](../pstack/CODEX.md) before this workflow. It
 
 1. State the done predicate and expected artifact or report.
 2. Choose coverage, race, or mixed work. For a race, declare first passing result, rank all, or best-of before spawning.
-3. Apply the shared model policy before every spawn, including its permitted models, default effort pairs and inheritance checks. A comparison across the two permitted models requires verified availability and an explicit comparison request.
-4. Assign each writer exclusive files, an isolated candidate directory, or an explicit worktree. A child shares the parent's checkout by default. Separate branches in one checkout do not isolate simultaneous edits.
+3. Apply the shared model policy before every spawn, including role defaults and inheritance checks. A comparison across models requires verified availability and an explicit comparison request.
+4. Assign each writer exclusive files or a separate permitted scratch output. A child shares the parent's checkout. Sequence conflicting edits; separate branches in one checkout do not isolate simultaneous edits.
 
 ## Fan out
 
